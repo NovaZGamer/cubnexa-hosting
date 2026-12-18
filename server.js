@@ -77,7 +77,7 @@ app.post("/api/auth/register", limiter, async (req, res) => {
     const password = String(req.body.password || "");
     if (name.length < 2 || name.length > 60)
       return res.status(400).json({ error: "Name must be 2–60 characters." });
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || email.length > 254)
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254)
       return res.status(400).json({ error: "Enter a valid email address." });
     if (password.length < 10 || password.length > 72)
       return res.status(400).json({ error: "Password must be 10–72 characters." });
