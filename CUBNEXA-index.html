@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b16">
+<title>CUBNEXA — Minecraft Hosting</title>
+<style>
+:root{--bg:#070b16;--panel:#0d1526;--panel2:#111d32;--line:#22324d;--text:#edf4ff;--muted:#91a2bd;--blue:#398bff;--cyan:#42d9ff;--green:#38d996;--red:#ff647c;--purple:#a78bfa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#12305a 0,transparent 38%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px}.wrap{max-width:1200px;margin:auto;padding:22px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:1.4px;font-size:19px}.brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#176bff,#42d9ff);display:grid;place-items:center;color:white;font-weight:1000;box-shadow:0 0 24px #2388ff55}.top{display:flex;justify-content:space-between;align-items:center;padding:17px 22px;border-bottom:1px solid #1d2a40;background:#080f1de8;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}.top-actions{display:flex;gap:9px;align-items:center}.btn{border:1px solid var(--line);background:#14213a;color:var(--text);padding:10px 15px;border-radius:10px;font-weight:700}.btn:hover{border-color:#398bff}.btn.primary{border:0;background:linear-gradient(120deg,#176bff,#248fe8);box-shadow:0 8px 24px #176bff33}.btn.ghost{background:transparent}.btn.danger{color:#ff8293;border-color:#693344;background:#261522}.card{background:linear-gradient(145deg,#101b2e,#0b1323);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 12px 30px #0002}.grid{display:grid;gap:15px}.grid.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.stat{padding:17px}.stat strong{display:block;font-size:22px;margin-top:7px}.stat .label{font-size:12px;color:var(--muted)}.pagehead{display:flex;justify-content:space-between;gap:15px;align-items:center;margin:26px 0 18px}.pagehead h1{font-size:25px;margin:0 0 4px}.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #285b4b;color:#65e8b3;background:#10291f;border-radius:30px;padding:4px 9px;font-size:11px;font-weight:800}.dot{width:7px;height:7px;border-radius:50%;background:currentColor}.server{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}.server-name{font-size:17px;font-weight:800}.server-address{color:var(--muted);font-family:ui-monospace,monospace;font-size:12px;margin-top:5px}.usage{display:grid;grid-template-columns:repeat(3,minmax(80px,1fr));gap:10px;margin-top:17px}.usagebox{background:#0a1220;border:1px solid #1d2b42;border-radius:10px;padding:11px}.usagebox b{display:block;font-size:14px;margin-top:4px}.bar{height:5px;background:#1d2a40;border-radius:10px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#277cff,#42d9ff);border-radius:10px}.server-actions{display:flex;gap:8px;align-items:center}.empty{text-align:center;padding:45px 20px}.empty-icon{width:58px;height:58px;margin:0 auto 15px;border-radius:17px;background:#142b4a;display:grid;place-items:center;font-size:25px}.auth{max-width:440px;margin:7vh auto;padding:25px}.auth h1{margin:18px 0 4px;font-size:26px}.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:12px;color:#a9b9d0;font-weight:700}.field input,.field select,.field textarea{width:100%;background:#080f1c;border:1px solid #263751;color:white;padding:12px;border-radius:9px;outline:none}.field input:focus,.field select:focus{border-color:var(--blue)}.auth .btn{width:100%;margin-top:10px}.auth-switch{text-align:center;margin-top:17px;color:var(--muted)}.link{color:#65b8ff;cursor:pointer;font-weight:700}.layout{display:grid;grid-template-columns:235px minmax(0,1fr);min-height:calc(100vh - 69px)}.side{border-right:1px solid #1d2a40;background:#091120;padding:17px 12px}.side-server{padding:12px;border:1px solid var(--line);border-radius:11px;margin:3px 4px 18px;background:#101c30}.side-server b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nav-label{font-size:10px;letter-spacing:1.4px;color:#647995;font-weight:900;padding:13px 10px 6px}.nav{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:0;background:transparent;color:#9eafc9;padding:9px 10px;border-radius:8px;margin:2px 0;font-size:13px}.nav:hover,.nav.active{background:#142b4b;color:#fff}.nav.active{box-shadow:inset 2px 0 #3d9aff}.main{padding:22px;min-width:0;max-width:1250px;width:100%;margin:0 auto}.server-top{display:flex;justify-content:space-between;gap:15px;align-items:center}.server-top h1{margin:0;font-size:24px}.actions{display:flex;gap:7px;flex-wrap:wrap}.terminal{background:#050a12;border:1px solid #1d2c42;border-radius:12px;padding:16px;min-height:250px;color:#a9e7c9;font:12px/1.8 ui-monospace,monospace;white-space:pre-wrap;overflow:auto}.terminal-input{display:flex;gap:8px;margin-top:10px}.terminal-input input{flex:1;min-width:0;background:#080f1c;border:1px solid var(--line);border-radius:8px;padding:10px;color:white}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}.tab{background:#101c30;border:1px solid var(--line);color:#a9bad2;padding:8px 12px;border-radius:8px}.tab.active{color:white;border-color:#398bff;background:#132b4c}.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:12px 9px;border-bottom:1px solid #1d2b42}.table th{font-size:11px;color:#8295b1;text-transform:uppercase;letter-spacing:.7px}.feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.feature{min-height:105px}.feature h3{margin:0 0 5px;font-size:14px}.feature p{margin:0;color:var(--muted);font-size:12px}.notice{border:1px solid #564728;background:#211d12;color:#e8cb88;padding:11px 13px;border-radius:10px;font-size:12px;margin:14px 0}.section-title{font-size:17px;margin:0 0 14px}.progress{height:7px;background:#1b2940;border-radius:10px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#267cff,#4ad9ff)}.foot{padding:25px;text-align:center;color:#61748f;font-size:11px}.mobile-menu{display:none}
+@media(max-width:800px){.grid.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr}.side{display:none;position:fixed;z-index:8;top:69px;bottom:0;width:260px;overflow:auto;box-shadow:20px 0 60px #0008}.side.open{display:block}.mobile-menu{display:inline-flex}.main{padding:16px}.pagehead{align-items:flex-start}.server{grid-template-columns:1fr}.server-actions{justify-content:flex-start}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top{padding:13px 15px}.wrap{padding:15px}}
+@media(max-width:480px){.usage{grid-template-columns:1fr 1fr}.feature-grid{grid-template-columns:1fr 1fr}.pagehead h1{font-size:21px}.auth{margin:3vh 12px;padding:20px}.top-actions .hide-mobile{display:none}.server-top{align-items:flex-start;flex-direction:column}}
+
+.support-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px;margin-top:16px}.ticket-item{border:1px solid var(--line);background:#0a1424;border-radius:12px;padding:13px;margin:10px 0}.ticket-meta{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.ticket-status{font-size:11px;font-weight:800;text-transform:uppercase;color:#9ed8ff}.ticket-reply{border-left:3px solid var(--blue);padding:9px 12px;margin-top:10px;background:#101d31;border-radius:0 8px 8px 0}.field textarea{min-height:110px;resize:vertical}.discord-card{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.discord-mark{width:46px;height:46px;border-radius:14px;background:#5865f2;display:grid;place-items:center;font-size:23px;font-weight:900}
+@media(max-width:650px){.support-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="brand-mark">C</span><span>CUBNEXA</span><span class="muted small">HOSTING</span></div>
+  <div class="top-actions"><button class="btn ghost mobile-menu" id="menuBtn">☰</button><button class="btn ghost hide-mobile" onclick="showPublic('home')">Website</button><button class="btn ghost hide-mobile" onclick="showPublic('support')">Support</button><button class="btn primary" id="topAuth" onclick="showAuth('login')">Client Login</button></div>
+</header>
+
+<section id="publicHome" class="wrap">
+  <div class="pagehead" style="margin-top:55px"><div><span class="pill"><i class="dot"></i> BUILT FOR MINECRAFT</span><h1 style="font-size:clamp(32px,6vw,54px);margin-top:16px;line-height:1.1">POWER YOUR WORLD<span style="color:#45bfff">.</span></h1><p class="muted" style="max-width:560px;font-size:15px">A clean control space for your Minecraft servers. Manage your account, explore your server panel and keep everything organised.</p><div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap"><button class="btn primary" onclick="showAuth('register')">Create Account →</button><button class="btn" onclick="showAuth('login')">Open Client Panel</button></div></div><div class="card" style="max-width:360px;width:100%;padding:24px"><div class="muted small">CUBNEXA CLIENT AREA</div><div style="font-size:30px;font-weight:900;margin:12px 0">One panel.<br><span style="color:#42bfff">Your world.</span></div><div class="bar"><i style="width:82%"></i></div><p class="muted small">Account access · Server overview · Support</p><div class="notice">Demo preview: real Minecraft server provisioning becomes available after game-node integration.</div></div></div>
+  <div class="grid feature-grid" style="margin-top:45px"><div class="card"><h3>⚡ Simple Control</h3><p class="muted">A straightforward client area for your hosting account.</p></div><div class="card"><h3>🧩 Minecraft Focused</h3><p class="muted">Built around Java and Bedrock server workflows.</p></div><div class="card"><h3>📱 Mobile Ready</h3><p class="muted">Responsive interface designed for phones and desktops.</p></div></div>
+  <div class="foot">CUBNEXA HOSTING · POWER YOUR WORLD.</div>
+</section>
+
+<section id="authView" class="hidden">
+  <div class="card auth"><div class="brand"><span class="brand-mark">C</span>CUBNEXA</div><h1 id="authTitle">Welcome back</h1><p class="muted" id="authDesc">Sign in to your client account.</p>
+    <form id="authForm"><div id="nameField" class="field hidden"><label>USERNAME</label><input id="authName" autocomplete="username" placeholder="Your username" maxlength="32"></div><div class="field"><label>EMAIL ADDRESS</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required></div><div class="field"><label>PASSWORD</label><input id="authPassword" type="password" autocomplete="current-password" minlength="10" maxlength="72" placeholder="At least 10 characters" required></div><button class="btn primary" id="authSubmit">Sign In</button></form><p class="auth-switch"><span id="authSwitchText">New to CUBNEXA?</span> <span class="link" id="authSwitch" onclick="toggleAuth()">Create account</span></p><p class="small muted" id="authMessage" role="status"></p><p class="small muted" style="text-align:center"><span class="link" onclick="showPublic('home')">← Back to website</span></p>
+  </div>
+</section>
+
+<section id="clientView" class="hidden">
+  <div class="wrap" style="padding-top:25px">
+    <div class="pagehead"><div><div class="muted small">CLIENT AREA / OVERVIEW</div><h1>Welcome back, <span id="welcomeName">Player</span></h1><p class="muted">Manage your CUBNEXA hosting account.</p></div><button class="btn" onclick="logout()">Log out</button></div>
+    <div class="grid stats"><div class="card stat"><span class="label">TOTAL SERVERS</span><strong id="totalServers">0</strong><span class="muted small">On your account</span></div><div class="card stat"><span class="label">ACCOUNT STATUS</span><strong style="color:var(--green)">Active</strong><span class="muted small">Account access</span></div><div class="card stat"><span class="label">CURRENT PLAN</span><strong>Starter</strong><span class="muted small">Account tier</span></div><div class="card stat"><span class="label">SERVER NODES</span><strong>—</strong><span class="muted small">Not connected</span></div></div>
+    <div class="pagehead"><div><h1 style="font-size:20px">Your Servers</h1><p class="muted">All servers attached to your account.</p></div><button class="btn primary" onclick="openCreate()">＋ Create Server</button></div>
+    <div id="serverList" class="grid"></div>
+    <div class="notice">V1.2 preview: server entries created here are demo records stored in this browser. They do not provision a live Minecraft server yet.</div>
+    <div class="grid feature-grid" style="margin-top:20px"><div class="card"><h3>💳 Billing</h3><p class="muted">Plan and invoice area preview.</p></div><div class="card"><h3>🎧 Support</h3><p class="muted">Support centre preview.</p></div><div class="card"><h3>👤 Account</h3><p class="muted" id="accountEmail">Account details</p></div></div>
+
+  <div class="support-grid">
+    <div class="card">
+      <h2 class="section-title">🎫 SUPPORT CENTER</h2>
+      <p class="muted small">Create a ticket and check replies from the CUBNEXA team.</p>
+      <form id="ticketForm">
+        <div class="field"><label>SUBJECT</label><input id="ticketSubject" minlength="4" maxlength="120" required placeholder="Example: Login issue"></div>
+        <div class="field"><label>MESSAGE</label><textarea id="ticketMessage" minlength="10" maxlength="5000" required placeholder="Explain your issue... "></textarea></div>
+        <button class="btn primary" id="ticketSubmit">CREATE TICKET</button>
+        <p class="muted small" id="ticketMessageStatus" role="status"></p>
+      </form>
+    </div>
+    <div class="card">
+      <h2 class="section-title">💬 CUBNEXA DISCORD</h2>
+      <div class="discord-card"><div style="display:flex;align-items:center;gap:12px"><div class="discord-mark">D</div><div><b>Join our community</b><div class="muted small">News, updates and community support.</div></div></div><button class="btn primary" id="discordJoinBtn" type="button">JOIN DISCORD ↗</button></div>
+      <p class="muted small" id="discordInviteNote">Discord invite link needs to be added in the website code.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="server-top"><h2 class="section-title">MY SUPPORT TICKETS</h2><button class="btn" id="refreshTicketsBtn" type="button">↻ Refresh</button></div>
+    <div id="myTicketsList"><p class="muted small">Loading your tickets…</p></div>
+  </div>
+  <div class="card hidden" id="adminTicketsCard" style="margin-top:16px">
+    <div class="server-top"><h2 class="section-title">🛡 ADMIN — SUPPORT TICKETS</h2><button class="btn" id="refreshAdminTicketsBtn" type="button">↻ Refresh</button></div>
+    <div id="adminTicketsList"><p class="muted small">Admin ticket list.</p></div>
+  </div>
+  </div>
+</section>
+
+<section id="createView" class="hidden wrap">
+  <div class="pagehead"><div><span class="muted small">CLIENT AREA / SERVERS</span><h1>Create a server</h1><p class="muted">Create a local demo server card for panel preview.</p></div><button class="btn" onclick="backClient()">← Back</button></div>
+  <div class="card" style="max-width:620px"><form id="createForm"><div class="field"><label>SERVER NAME</label><input id="serverName" required maxlength="28" placeholder="My Minecraft Server"></div><div class="field"><label>SERVER SOFTWARE</label><select id="serverSoftware"><option>Paper</option><option>Purpur</option><option>Spigot</option><option>Fabric</option><option>Forge</option><option>NeoForge</option><option>Velocity</option><option>Bedrock Dedicated Server</option></select></div><div class="field"><label>MINECRAFT VERSION</label><select id="serverVersion"><option>1.21.10</option><option>1.21.8</option><option>1.21.4</option><option>1.20.6</option><option>1.20.4</option><option>Latest (demo)</option></select></div><div class="notice">Demo only — no resources are allocated and no server is started.</div><button class="btn primary">Create Demo Server</button></form></div>
+</section>
+
+<section id="manageView" class="hidden">
+ <div class="layout">
+  <aside class="side" id="sideNav">
+   <div class="side-server"><div class="muted small">SELECTED SERVER</div><b id="sideServerName">My Server</b><span class="muted small">Demo instance</span></div>
+   <div class="nav-label">ESSENTIALS</div>
+   <button class="nav active" data-page="Overview">◫ Overview</button><button class="nav" data-page="Console">⌁ Console</button><button class="nav" data-page="Files">▤ Files</button><button class="nav" data-page="Startup">⚙ Startup</button><button class="nav" data-page="Settings">☷ Settings</button>
+   <div class="nav-label">MANAGEMENT</div>
+   <button class="nav" data-page="Databases">▦ Databases</button><button class="nav" data-page="Backups">◷ Backups</button><button class="nav" data-page="Network">◎ Network</button><button class="nav" data-page="Schedules">◴ Schedules</button><button class="nav" data-page="Users">♙ Users</button><button class="nav" data-page="Activity">☰ Activity</button><button class="nav" data-page="Switch egg">⇄ Switch egg</button><button class="nav" data-page="Subdomains">⌘ Subdomains</button><button class="nav" data-page="Discord">◉ Discord</button><button class="nav" data-page="Recycle Bin">▱ Recycle Bin</button><button class="nav" data-page="Import">⇧ Import</button>
+   <div class="nav-label">MC UTILS</div>
+   <button class="nav" data-page="Players">♟ Players</button><button class="nav" data-page="Plugins">✣ Plugins</button><button class="nav" data-page="Mods">✧ Mods</button><button class="nav" data-page="Modpacks">▧ Modpacks</button><button class="nav" data-page="Version">◉ Version</button><button class="nav" data-page="Properties">☷ Properties</button><button class="nav" data-page="Worlds">▣ Worlds</button><button class="nav" data-page="World Viewer">◫ World Viewer</button>
+   <div class="nav-label">MONITORING</div><button class="nav" data-page="Server Stats">⌁ Server Stats</button>
+   <div style="padding:15px 8px"><button class="btn ghost" style="width:100%" onclick="backClient()">← All Servers</button></div>
+  </aside>
+  <main class="main">
+   <div class="server-top"><div><div class="muted small">SERVER / <span id="crumb">OVERVIEW</span></div><h1 id="manageTitle">Server Overview</h1><div class="muted small" id="manageAddress">Demo server · Not connected</div></div><div class="actions"><button class="btn" onclick="demoAction('Restart')">↻ Restart</button><button class="btn primary" onclick="demoAction('Start')">▶ Start</button></div></div>
+   <div class="notice">DEMO MODE — This panel is a frontend preview. Console, files, resource usage and server actions will become live after CUBNEXA connects a Pterodactyl panel and game node.</div>
+   <div id="manageContent"></div>
+  </main>
+ </div>
+</section>
+<script>
+const API="https://cubnexa-auth-api.onrender.com";
+let authMode="login", currentUser=null, currentServerId=null, activePage="Overview";
+const $=id=>document.getElementById(id);
+function hideAll(){["publicHome","authView","clientView","createView","manageView"].forEach(id=>$(id).classList.add("hidden"))}
+
+// CUBNEXA SUPPORT + DISCORD
+const DISCORD_INVITE = "PASTE_YOUR_DISCORD_INVITE_HERE";
+async function apiRequest(path, options={}) {
+  const response = await fetch(API + path, {
+    ...options,
+    credentials: "include",
+    headers: { "Content-Type": "application/json", ...(options.headers || {}) }
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || data.message || `Request failed (${response.status})`);
+  return data;
+}
+function ticketStatusLabel(status) {
+  return ({open:"OPEN", in_progress:"IN PROGRESS", closed:"CLOSED"})[status] || String(status || "OPEN").toUpperCase();
+}
+async function loadMyTickets() {
+  const box = $("myTicketsList");
+  if (!box) return;
+  box.innerHTML = '<p class="muted small">Loading tickets…</p>';
+  try {
+    const data = await apiRequest("/api/tickets");
+    const tickets = data.tickets || [];
+    if (!tickets.length) { box.innerHTML = '<p class="muted small">No tickets yet. Create your first ticket above.</p>'; return; }
+    box.innerHTML = tickets.map(t => `<article class="ticket-item"><div class="ticket-meta"><b>#${esc(t.id)} · ${esc(t.subject)}</b><span class="ticket-status">${esc(ticketStatusLabel(t.status))}</span></div><p class="muted small">${esc(t.message)}</p>${t.admin_reply ? `<div class="ticket-reply"><b>ADMIN REPLY</b><p>${esc(t.admin_reply)}</p></div>` : '<p class="muted small">Waiting for a support reply.</p>'}<div class="muted small">Updated: ${t.updated_at ? new Date(t.updated_at).toLocaleString() : '—'}</div></article>`).join("");
+  } catch (error) { box.innerHTML = `<p class="muted small">${esc(error.message)}. Please log in again if your session expired.</p>`; }
+}
+async function createSupportTicket(event) {
+  event.preventDefault();
+  const btn = $("ticketSubmit"), msg = $("ticketMessageStatus");
+  btn.disabled = true; msg.textContent = "Sending ticket…";
+  try {
+    await apiRequest("/api/tickets", {method:"POST", body:JSON.stringify({subject:$("ticketSubject").value.trim(), message:$("ticketMessage").value.trim()})});
+    $("ticketForm").reset(); msg.textContent = "Ticket created successfully."; await loadMyTickets();
+  } catch (error) { msg.textContent = error.message; }
+  finally { btn.disabled = false; }
+}
+async function loadAdminTickets() {
+  const card = $("adminTicketsCard"), box = $("adminTicketsList");
+  if (!card || currentUser?.role !== "admin") return;
+  card.classList.remove("hidden"); box.innerHTML = '<p class="muted small">Loading admin tickets…</p>';
+  try {
+    const data = await apiRequest("/api/admin/tickets");
+    const tickets = data.tickets || [];
+    if (!tickets.length) { box.innerHTML = '<p class="muted small">No support tickets found.</p>'; return; }
+    box.innerHTML = tickets.map(t => `<article class="ticket-item"><div class="ticket-meta"><b>#${esc(t.id)} · ${esc(t.subject)}</b><span class="ticket-status">${esc(ticketStatusLabel(t.status))}</span></div><p class="muted small">${esc(t.user_name)} · ${esc(t.user_email)}</p><p>${esc(t.message)}</p><div class="field"><label>ADMIN REPLY</label><textarea id="adminReply-${esc(t.id)}" maxlength="5000" placeholder="Write reply…">${esc(t.admin_reply || "")}</textarea></div><div class="field"><label>STATUS</label><select id="adminStatus-${esc(t.id)}"><option value="open" ${t.status==="open"?"selected":""}>Open</option><option value="in_progress" ${t.status==="in_progress"?"selected":""}>In Progress</option><option value="closed" ${t.status==="closed"?"selected":""}>Closed</option></select></div><button class="btn primary" onclick="saveAdminTicket(${Number(t.id)})">SAVE REPLY & STATUS</button></article>`).join("");
+  } catch (error) { box.innerHTML = `<p class="muted small">${esc(error.message)}. Admin role is required.</p>`; }
+}
+async function saveAdminTicket(id) {
+  const status = $(`adminStatus-${id}`).value;
+  const adminReply = $(`adminReply-${id}`).value.trim();
+  try { await apiRequest(`/api/admin/tickets/${id}`, {method:"PATCH", body:JSON.stringify({status, adminReply})}); alert("Ticket updated."); await loadAdminTickets(); await loadMyTickets(); }
+  catch (error) { alert(error.message); }
+}
+$("ticketForm").addEventListener("submit", createSupportTicket);
+$("refreshTicketsBtn").addEventListener("click", loadMyTickets);
+$("refreshAdminTicketsBtn").addEventListener("click", loadAdminTickets);
+$("discordJoinBtn").addEventListener("click", () => {
+  if (!DISCORD_INVITE || DISCORD_INVITE === "PASTE_YOUR_DISCORD_INVITE_HERE") {
+    alert("Add your CUBNEXA Discord invite link to DISCORD_INVITE in index.html first."); return;
+  }
+  window.open(DISCORD_INVITE, "_blank", "noopener,noreferrer");
+});
+
+function showPublic(which){hideAll();$("publicHome").classList.remove("hidden");$("topAuth").classList.remove("hidden")}
+function showAuth(mode){authMode=mode;hideAll();$("authView").classList.remove("hidden");$("nameField").classList.toggle("hidden",mode==="login");$("authTitle").textContent=mode==="login"?"Welcome back":"Create your account";$("authDesc").textContent=mode==="login"?"Sign in to your client account.":"Join CUBNEXA and open your client area.";$("authSubmit").textContent=mode==="login"?"Sign In":"Create Account";$("authSwitchText").textContent=mode==="login"?"New to CUBNEXA?":"Already have an account?";$("authSwitch").textContent=mode==="login"?"Create account":"Sign in";$("authMessage").textContent="";$("topAuth").classList.add("hidden")}
+function toggleAuth(){showAuth(authMode==="login"?"register":"login")}
+$("authForm").addEventListener("submit",async e=>{e.preventDefault();let email=$("authEmail").value.trim(),password=$("authPassword").value,name=$("authName").value.trim();if(password.length<10||password.length>72){$("authMessage").textContent="Password must be 10–72 characters.";return}let endpoint=authMode==="login"?"/api/auth/login":"/api/auth/register";$("authSubmit").disabled=true;$("authSubmit").textContent="Please wait…";$("authMessage").textContent="Connecting to CUBNEXA…";try{let r=await fetch(API+endpoint,{method:"POST",headers:{"Content-Type":"application/json"},credentials:"include",body:JSON.stringify({email,password,name,username:name})});let data=await r.json().catch(()=>({}));if(!r.ok)throw Error(data.message||data.error||"Request failed. Please check your details.");let user=data.user||data.account||{email,name:name||email.split("@")[0]};await enterClient(user)}catch(err){$("authMessage").textContent=err.message+" (If API is waking up, wait and retry.)"}finally{$("authSubmit").disabled=false;$("authSubmit").textContent=authMode==="login"?"Sign In":"Create Account"}});
+async function checkSession(){try{let r=await fetch(API+"/api/auth/me",{credentials:"include"});if(r.ok){let d=await r.json();if(d.user||d.account)enterClient(d.user||d.account)}}catch(e){}}
+function enterClient(user){currentUser=user||{};hideAll();$("clientView").classList.remove("hidden");$("topAuth").classList.add("hidden");let name=currentUser.name||currentUser.username||currentUser.email?.split("@")[0]||"Player";$("welcomeName").textContent=name;$("accountEmail").textContent=currentUser.email||"Account";renderServers();loadMyTickets();if(currentUser.role==="admin")loadAdminTickets()}
+async function logout(){try{await fetch(API+"/api/auth/logout",{method:"POST",credentials:"include"})}catch(e){}currentUser=null;showPublic("home")}
+function getServers(){try{return JSON.parse(localStorage.getItem("cubnexa_demo_servers_v12")||"[]")}catch(e){return[]}}
+function saveServers(a){localStorage.setItem("cubnexa_demo_servers_v12",JSON.stringify(a))}
+function renderServers(){let a=getServers();$("totalServers").textContent=a.length;$("serverList").innerHTML="";if(!a.length){$("serverList").innerHTML='<div class="card empty"><div class="empty-icon">◇</div><h3>No servers yet</h3><p class="muted">Your server will appear here after it has been created.</p><button class="btn primary" onclick="openCreate()">＋ Create your first server</button></div>';return}a.forEach(s=>{let el=document.createElement("div");el.className="card";el.innerHTML=`<div class="server"><div><div class="server-name">${esc(s.name)}</div><div class="server-address">${esc(s.address||"Not assigned yet")} · ${esc(s.software)} · ${esc(s.version)}</div><div class="usage"><div class="usagebox"><span class="muted small">MEMORY</span><b>Demo / —</b><div class="bar"><i style="width:18%"></i></div></div><div class="usagebox"><span class="muted small">DISK</span><b>Demo / —</b><div class="bar"><i style="width:9%"></i></div></div><div class="usagebox"><span class="muted small">CPU</span><b>Demo / —</b><div class="bar"><i style="width:23%"></i></div></div></div></div><div class="server-actions"><span class="pill"><i class="dot"></i> DEMO</span><button class="btn primary" onclick="manageServer('${s.id}')">Manage →</button></div></div>`;$("serverList").appendChild(el)})}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function openCreate(){hideAll();$("createView").classList.remove("hidden")}
+function backClient(){hideAll();$("clientView").classList.remove("hidden");renderServers();$("sideNav").classList.remove("open")}
+$("createForm").addEventListener("submit",e=>{e.preventDefault();let a=getServers();let name=$("serverName").value.trim();if(!name)return;let s={id:"srv_"+Date.now(),name,software:$("serverSoftware").value,version:$("serverVersion").value,address:"Not assigned"};a.push(s);saveServers(a);manageServer(s.id)});
+function manageServer(id){let s=getServers().find(x=>x.id===id);if(!s)return;currentServerId=id;$("sideServerName").textContent=s.name;$("manageAddress").textContent=s.address+" · "+s.software+" · "+s.version;hideAll();$("manageView").classList.remove("hidden");setPage("Overview")}
+document.querySelectorAll(".nav[data-page]").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.page)));
+function setPage(page){activePage=page;document.querySelectorAll(".nav[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("manageTitle").textContent=page==="Overview"?"Server Overview":page;$("crumb").textContent=page.toUpperCase();$("sideNav").classList.remove("open");renderPage(page)}
+function renderPage(page){let s=getServers().find(x=>x.id===currentServerId);if(!s){backClient();return}let c=$("manageContent");let html="";
+if(page==="Overview"){html=`<div class="grid stats" style="margin-top:18px"><div class="card stat"><span class="label">SERVER STATUS</span><strong style="color:var(--purple)">Offline</strong><span class="muted small">Demo state</span></div><div class="card stat"><span class="label">PLAYERS ONLINE</span><strong>0 / 20</strong><span class="muted small">Preview value</span></div><div class="card stat"><span class="label">UPTIME</span><strong>00:00:00</strong><span class="muted small">Not running</span></div><div class="card stat"><span class="label">SOFTWARE</span><strong style="font-size:16px">${esc(s.software)}</strong><span class="muted small">${esc(s.version)}</span></div></div><div class="card" style="margin-top:16px"><h3 class="section-title">Resource overview</h3>${metric("CPU Usage","0%")}${metric("RAM Usage","0 MB")}${metric("Disk Usage","0 MB")}${metric("Network Usage","0 KB/s")}<p class="muted small">Sample display only. Live metrics need a connected game node.</p></div>`}
+else if(page==="Console"){html=`<div class="card" style="margin-top:17px"><h3 class="section-title">Live Console <span class="pill">DEMO</span></h3><div class="terminal" id="terminal">[CUBNEXA] Demo console initialized.\n[INFO] Server node is not connected.\n[INFO] Live logs will appear here after integration.\n[SERVER] ${esc(s.name)} · ${esc(s.software)} ${esc(s.version)}\n[STATUS] Waiting for game node...</div><div class="terminal-input"><input id="consoleCmd" placeholder="Console input disabled in demo mode" disabled><button class="btn" onclick="demoAction('Console command')">Send</button></div></div>`}
+else if(page==="Files"){html=`<div class="card" style="margin-top:17px"><div class="server-top"><h3 class="section-title">File Manager</h3><button class="btn" onclick="demoAction('Upload file')">↑ Upload</button></div><table class="table"><tr><th>Name</th><th>Type</th><th>Modified</th></tr><tr><td>📁 plugins/</td><td>Directory</td><td>—</td></tr><tr><td>📁 world/</td><td>Directory</td><td>—</td></tr><tr><td>📄 server.properties</td><td>File</td><td>—</td></tr><tr><td>📄 eula.txt</td><td>File</td><td>—</td></tr></table><p class="muted small">Sample file list. File operations are disabled until node connection.</p></div>`}
+else if(page==="Server Stats"){html=`<div class="grid stats" style="margin-top:17px">${["CPU Usage|0%","RAM Usage|0 MB","Disk Usage|0 MB","Network|0 KB/s","Server Uptime|00:00:00","Players Online|0 / 20"].map(x=>`<div class="card stat"><span class="label">${x.split("|")[0]}</span><strong>${x.split("|")[1]}</strong><span class="muted small">Demo reading</span></div>`).join("")}</div><div class="card" style="margin-top:16px"><h3 class="section-title">Usage graphs</h3><div class="muted small">CPU · Demo history</div><div style="height:100px;display:flex;align-items:end;gap:7px;margin-top:12px">${[20,32,25,40,28,35,18,30,22,37,26,19,34,24].map(h=>`<span style="height:${h}%;flex:1;background:linear-gradient(#42d9ff,#176bff);border-radius:4px 4px 0 0;opacity:.75"></span>`).join("")}</div><div class="muted small" style="margin-top:12px">RAM · Demo history</div><div style="height:75px;display:flex;align-items:end;gap:7px;margin-top:8px">${[25,30,27,36,34,42,35,38,30,45,37,40,32,36].map(h=>`<span style="height:${h}%;flex:1;background:linear-gradient(#a78bfa,#398bff);border-radius:4px 4px 0 0;opacity:.75"></span>`).join("")}</div><p class="muted small">Illustrative graphs only, not measured server telemetry.</p></div>`}
+else{let desc={"Startup":"View and configure startup variables for your server.","Settings":"Manage server name and configuration options.","Databases":"Database management and connection details.","Backups":"Create and restore server backups.","Network":"View allocated ports and network addresses.","Schedules":"Schedule automated server tasks.","Users":"Manage access for trusted team members.","Activity":"Review server activity history.","Switch egg":"Change the server software template (egg).","Subdomains":"Manage custom server subdomains.","Discord":"Connect your Discord community.","Recycle Bin":"Review deleted files before permanent removal.","Import":"Import an existing Minecraft server.","Players":"View online players, UUIDs and player actions.","Plugins":"Browse and manage Paper/Spigot plugins.","Mods":"Browse and manage Forge/Fabric mods.","Modpacks":"Explore supported modpack presets.","Version":"Review or change Minecraft server version.","Properties":"Edit Minecraft server.properties values.","Worlds":"Manage world folders and world settings.","World Viewer":"Preview a world map when map data is available."};html=`<div class="card" style="margin-top:17px"><h3 class="section-title">${page}</h3><p class="muted">${desc[page]||"Server management section."}</p><div class="notice">This feature is part of the CUBNEXA panel preview. It will be connected to the live server node in a future integration update.</div><div class="grid feature-grid">${featureTile("Panel interface","Ready for preview")}${featureTile("Node connection","Not connected")}${featureTile("Live actions","Coming with integration")}</div><button class="btn" style="margin-top:16px" onclick="demoAction('${page}')">Preview ${page}</button></div>`}
+c.innerHTML=html}
+function metric(name,val){return `<div style="margin:13px 0"><div style="display:flex;justify-content:space-between"><b>${name}</b><span class="muted">${val}</span></div><div class="progress" style="margin-top:7px"><span style="width:0%"></span></div></div>`}
+function featureTile(a,b){return `<div class="card feature"><h3>${a}</h3><p>${b}</p></div>`}
+function demoAction(action){alert(action+" is currently a demo preview. Live server actions require a connected CUBNEXA game node.");}
+$("menuBtn").addEventListener("click",()=>$("sideNav").classList.toggle("open"));
+showPublic("home");checkSession();
+</script>
+</body>
+</html>
